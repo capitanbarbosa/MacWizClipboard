@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-APP_NAME="Wizclip"
+APP_NAME="Wiz Clipboard"
 DEST="/Applications/$APP_NAME.app"
 
 APP_DIR="$("$ROOT/scripts/package-app.sh" release)"
@@ -12,7 +12,7 @@ pkill -f "Wiz Clipboard.app/Contents/MacOS/Wiz Clipboard" 2>/dev/null || true
 sleep 0.3
 
 rm -rf "$DEST"
-rm -rf "/Applications/Wiz Clipboard.app"
+rm -rf "/Applications/Wizclip.app"
 cp -R "$APP_DIR" "$DEST"
 xattr -dr com.apple.quarantine "$DEST" 2>/dev/null || true
 

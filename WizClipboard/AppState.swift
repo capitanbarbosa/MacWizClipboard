@@ -166,10 +166,35 @@ final class AppState {
 
     var closeHandler: (() -> Void)?
 
+    /// Changes on every presentation so the list is rebuilt from the current
+    /// order (copying an item moves it to the top while the panel is hidden,
+    /// which otherwise leaves a stale scroll offset and stale row handlers).
+    var presentationID = UUID()
+
     func preparePresentation() {
         searchText = ""
         selectedID = filteredItems.first?.id
+        presentationID = UUID()
     }
+
+    /// Select and copy a row by id, looking the item up in the live list so a
+    /// stale row can never copy or highlight a different entry.
+    func choose(id: UUID) {
+        guard !isChoosing, let item = items.first(where: { $0.id == id }) else { return }
+        selectedID = item.id
+        isChoosing = true
+        // Let the highlight render before copying (which reorders the list)
+        // and hiding the panel, so the click visibly registers.
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(80))
+            guard let self else { return }
+            self.isChoosing = false
+            guard let current = self.items.first(where: { $0.id == id }) else { return }
+            self.copy(current)
+        }
+    }
+
+    private var isChoosing = false
 
     func showPanel() {
         preparePresentation()
@@ -192,12 +217,12 @@ final class AppState {
         moveSelection(by: -1)
     }
 
-    func pasteSelected() {
+    func copySelected() {
         guard let item = selectedItem else { return }
-        paste(item)
+        copy(item)
     }
 
-    func paste(_ item: ClipboardItem) {
+    func copy(_ item: ClipboardItem) {
         let targetApp = previousApp
         monitor.ignoreNextWrite()
         store.writeToPasteboard(item)
@@ -205,16 +230,8 @@ final class AppState {
         ingest(item)
         hidePanel()
 
-        guard PasteService.isTrusted else { return }
-
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
-            if let targetApp, targetApp != NSRunningApplication.current {
-                NSApp.yieldActivation(to: targetApp)
-                targetApp.activate()
-            }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
-                PasteService.pasteCommandV()
-            }
+        if let targetApp, targetApp != NSRunningApplication.current {
+            targetApp.activate()
         }
     }
 
@@ -261,12 +278,6 @@ final class AppState {
             launchesAtLogin = SMAppService.mainApp.status == .enabled
         } catch {
             launchesAtLogin = SMAppService.mainApp.status == .enabled
-        }
-    }
-
-    func requestPastePermissionIfNeeded() {
-        if !PasteService.isTrusted {
-            PasteService.requestAccess()
         }
     }
 

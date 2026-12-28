@@ -61,9 +61,6 @@ struct HistoryView: View {
             Button(state.launchesAtLogin ? "Do Not Open at Login" : "Open at Login") {
                 state.toggleLaunchAtLogin()
             }
-            Button("Allow Auto-Paste…") {
-                state.requestPastePermissionIfNeeded()
-            }
             Divider()
             Button("Keyboard Shortcut (\(state.hotkey.displayString))…") {
                 ShortcutSettingsController.shared.show(state: state)
@@ -73,7 +70,7 @@ struct HistoryView: View {
                 state.clearHistory()
             }
             .disabled(state.items.isEmpty)
-            Button("Quit Wizclip") {
+            Button("Quit Wiz Clipboard") {
                 NSApplication.shared.terminate(nil)
             }
         } label: {
@@ -125,17 +122,12 @@ struct HistoryView: View {
                                 isSelected: item.id == state.selectedItem?.id
                             )
                             .id(item.id)
+                            .contentShape(Rectangle())
                             .onTapGesture {
-                                state.selectedID = item.id
-                                state.paste(item)
+                                state.choose(id: item.id)
                             }
                             .contextMenu {
-                                Button("Paste") { state.paste(item) }
-                                Button("Copy") {
-                                    state.monitor.ignoreNextWrite()
-                                    state.store.writeToPasteboard(item)
-                                    state.monitor.markOwnWriteComplete()
-                                }
+                                Button("Copy") { state.copy(item) }
                                 Divider()
                                 Button("Delete", role: .destructive) { state.delete(item) }
                             }
@@ -144,6 +136,7 @@ struct HistoryView: View {
                     .padding(.bottom, 6)
                 }
                 .scrollIndicators(.never)
+                .id(state.presentationID)
                 .onChange(of: state.selectedID) { _, newValue in
                     if let newValue {
                         withAnimation(.easeOut(duration: 0.12)) {
@@ -176,7 +169,7 @@ struct HistoryView: View {
 
     private var footer: some View {
         HStack(spacing: 8) {
-            hint("⏎", "paste")
+            hint("⏎", "copy")
             hint("⌫", "delete")
             hint("esc", "close")
             Spacer()
@@ -262,7 +255,7 @@ enum HistoryKeyMonitor {
             state.selectPrevious()
             return nil
         case 36, 76:
-            state.pasteSelected()
+            state.copySelected()
             return nil
         case 53:
             state.hidePanel()

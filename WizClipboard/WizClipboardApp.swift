@@ -2,11 +2,11 @@ import AppKit
 import SwiftUI
 
 @main
-struct WizclipApp: App {
+struct WizClipboardApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     var body: some Scene {
-        MenuBarExtra("Wizclip", systemImage: "clipboard") {
+        MenuBarExtra("Wiz Clipboard", systemImage: "clipboard") {
             HistoryView(chrome: .popover)
                 .environment(appDelegate.state)
                 .frame(width: 380, height: 520)

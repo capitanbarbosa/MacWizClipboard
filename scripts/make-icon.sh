@@ -2,9 +2,9 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SRC="$ROOT/Wizclip/Resources/AppIcon.png"
-ICONSET="$ROOT/Wizclip/Resources/AppIcon.iconset"
-ICNS="$ROOT/Wizclip/Resources/AppIcon.icns"
+SRC="$ROOT/WizClipboard/Resources/AppIcon.png"
+ICONSET="$ROOT/WizClipboard/Resources/AppIcon.iconset"
+ICNS="$ROOT/WizClipboard/Resources/AppIcon.icns"
 
 if [[ ! -f "$SRC" ]]; then
   echo "Missing $SRC" >&2

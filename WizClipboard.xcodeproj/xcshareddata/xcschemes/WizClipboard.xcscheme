@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "8A6000010000000000000001"
-               BuildableName = "Wizclip.app"
-               BlueprintName = "Wizclip"
-               ReferencedContainer = "container:Wizclip.xcodeproj">
+               BuildableName = "Wiz Clipboard.app"
+               BlueprintName = "WizClipboard"
+               ReferencedContainer = "container:WizClipboard.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -44,9 +44,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "8A6000010000000000000001"
-            BuildableName = "Wizclip.app"
-            BlueprintName = "Wizclip"
-            ReferencedContainer = "container:Wizclip.xcodeproj">
+            BuildableName = "Wiz Clipboard.app"
+            BlueprintName = "WizClipboard"
+            ReferencedContainer = "container:WizClipboard.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -61,9 +61,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "8A6000010000000000000001"
-            BuildableName = "Wizclip.app"
-            BlueprintName = "Wizclip"
-            ReferencedContainer = "container:Wizclip.xcodeproj">
+            BuildableName = "Wiz Clipboard.app"
+            BlueprintName = "WizClipboard"
+            ReferencedContainer = "container:WizClipboard.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

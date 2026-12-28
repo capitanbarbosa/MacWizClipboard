@@ -78,7 +78,7 @@ struct Hotkey: Codable, Equatable {
         return .captured(Hotkey(keyCode: keyCode, carbonModifiers: carbonModifiers(from: flags)))
     }
 
-    private static let defaultsKey = "Wizclip.globalHotkey"
+    private static let defaultsKey = "WizClipboard.globalHotkey"
 
     private static let modifierKeyCodes: Set<UInt32> = [
         UInt32(kVK_Command),

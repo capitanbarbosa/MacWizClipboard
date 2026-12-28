@@ -20,11 +20,14 @@ final class ClipboardStore {
     private init() {
         let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Application Support")
-        let newFolder = appSupport.appendingPathComponent("Wizclip", isDirectory: true)
-        let oldFolder = appSupport.appendingPathComponent("MacWizClipboard", isDirectory: true)
-        if !FileManager.default.fileExists(atPath: newFolder.path),
-           FileManager.default.fileExists(atPath: oldFolder.path) {
-            try? FileManager.default.moveItem(at: oldFolder, to: newFolder)
+        let newFolder = appSupport.appendingPathComponent("Wiz Clipboard", isDirectory: true)
+        // Earlier builds stored history under these names; move it over once.
+        for legacyName in ["Wizclip", "MacWizClipboard"] {
+            let oldFolder = appSupport.appendingPathComponent(legacyName, isDirectory: true)
+            if !FileManager.default.fileExists(atPath: newFolder.path),
+               FileManager.default.fileExists(atPath: oldFolder.path) {
+                try? FileManager.default.moveItem(at: oldFolder, to: newFolder)
+            }
         }
         folderURL = newFolder
         imagesURL = folderURL.appendingPathComponent("images", isDirectory: true)

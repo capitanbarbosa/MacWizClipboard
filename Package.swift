@@ -2,14 +2,14 @@
 import PackageDescription
 
 let package = Package(
-    name: "Wizclip",
+    name: "WizClipboard",
     platforms: [
         .macOS(.v14)
     ],
     targets: [
         .executableTarget(
-            name: "Wizclip",
-            path: "Wizclip",
+            name: "WizClipboard",
+            path: "WizClipboard",
             exclude: [
                 "Info.plist",
                 "Assets.xcassets",

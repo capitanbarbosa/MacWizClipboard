@@ -5,14 +5,14 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 CONFIG="${1:-release}"
-APP_NAME="Wizclip"
-BUNDLE_ID="com.wiz.wizclip"
-BUILD_BIN="$ROOT/.build/$CONFIG/Wizclip"
+APP_NAME="Wiz Clipboard"
+BUNDLE_ID="com.wiz.wizclipboard"
+BUILD_BIN="$ROOT/.build/$CONFIG/WizClipboard"
 APP_DIR="$ROOT/dist/$APP_NAME.app"
 MACOS_DIR="$APP_DIR/Contents/MacOS"
 RES_DIR="$APP_DIR/Contents/Resources"
 
-swift build -c "$CONFIG" --product Wizclip >&2
+swift build -c "$CONFIG" --product WizClipboard >&2
 
 rm -rf "$APP_DIR"
 mkdir -p "$MACOS_DIR" "$RES_DIR"
@@ -27,9 +27,9 @@ cat > "$APP_DIR/Contents/Info.plist" <<PLIST
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Wizclip</string>
+	<string>Wiz Clipboard</string>
 	<key>CFBundleExecutable</key>
-	<string>Wizclip</string>
+	<string>$APP_NAME</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
@@ -37,7 +37,7 @@ cat > "$APP_DIR/Contents/Info.plist" <<PLIST
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Wizclip</string>
+	<string>Wiz Clipboard</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -58,10 +58,10 @@ cat > "$APP_DIR/Contents/Info.plist" <<PLIST
 </plist>
 PLIST
 
-if [[ ! -f "$ROOT/Wizclip/Resources/AppIcon.icns" ]]; then
+if [[ ! -f "$ROOT/WizClipboard/Resources/AppIcon.icns" ]]; then
   "$ROOT/scripts/make-icon.sh" >&2
 fi
-cp "$ROOT/Wizclip/Resources/AppIcon.icns" "$RES_DIR/AppIcon.icns"
+cp "$ROOT/WizClipboard/Resources/AppIcon.icns" "$RES_DIR/AppIcon.icns"
 
 chmod +x "$MACOS_DIR/$APP_NAME"
 codesign --force --deep --sign - "$APP_DIR" >&2
