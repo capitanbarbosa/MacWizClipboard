@@ -2,7 +2,7 @@
 
 A Mac clipboard history app in the spirit of Windows’ Win+V panel.
 
-Press **⌘⇧V** (or click the menu bar icon) to open a one-column list of your latest copied text and images. History is saved on disk and comes back after a reboot.
+Press **⌥V** (or click the menu bar icon) to open a one-column list of your latest copied text and images. History is saved on disk and comes back after a reboot.
 
 ## Install to Applications
 
@@ -18,7 +18,7 @@ To rebuild later after code changes, run the same command again. It replaces the
 
 A release `.app` is also left at `dist/Wiz Clipboard.app` if you want to drag it somewhere yourself.
 
-Copy some text or a screenshot, then press **⌘⇧V**. The newest item is at the top. Press **Enter** or click a row to paste it into the app you were using.
+Copy some text or a screenshot, then press **⌥V**. The newest item is at the top. Press **Enter** or click a row to paste it into the app you were using.
 
 Optional: choose **Allow Auto-Paste…** in the menu bar extra so macOS can send ⌘V for you. Without that permission, choosing an item still puts it on the clipboard.
 
@@ -26,7 +26,7 @@ Optional: choose **Allow Auto-Paste…** in the menu bar extra so macOS can send
 
 | Key | Action |
 | --- | --- |
-| ⌘⇧V | Show or hide history |
+| ⌥V | Show or hide history |
 | ↑ / ↓ | Move selection |
 | Enter | Paste selected item |
 | Delete | Remove selected item |

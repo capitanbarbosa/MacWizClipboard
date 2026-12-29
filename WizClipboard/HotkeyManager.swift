@@ -8,7 +8,7 @@ struct Hotkey: Codable, Equatable {
 
     static let defaultShortcut = Hotkey(
         keyCode: UInt32(kVK_ANSI_V),
-        carbonModifiers: UInt32(cmdKey | shiftKey)
+        carbonModifiers: UInt32(optionKey)
     )
 
     var displayString: String {
